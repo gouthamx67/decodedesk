@@ -398,6 +398,7 @@ docs/
   how-i-built-decodedesk.md  design and engineering write-up
 
 Dockerfile                non-root runtime image with health check
+docker-entrypoint.sh      defaults to serve, passes through CLI commands
 render.yaml               Render deployment blueprint
 ```
 

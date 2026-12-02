@@ -8,8 +8,10 @@ WORKDIR /app
 
 COPY pyproject.toml README.md LICENSE ./
 COPY src ./src
+COPY docker-entrypoint.sh /usr/local/bin/decodedesk-entrypoint
 
-RUN python -m pip install --no-cache-dir . \
+RUN chmod 0755 /usr/local/bin/decodedesk-entrypoint \
+    && python -m pip install --no-cache-dir . \
     && useradd --create-home --uid 10001 app
 
 USER app
@@ -19,4 +21,4 @@ EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
     CMD ["python", "-c", "import os, urllib.request; urllib.request.urlopen('http://127.0.0.1:' + os.environ.get('PORT', '8000') + '/api/health', timeout=2)"]
 
-CMD ["sh", "-c", "decodedesk serve --host 0.0.0.0 --port ${PORT:-8000}"]
+ENTRYPOINT ["decodedesk-entrypoint"]
