@@ -1,0 +1,76 @@
+{
+  "entropy_summary": {
+    "average": 3.1567,
+    "collapse_detected": false,
+    "delta": 0.8622,
+    "final": 3.5879,
+    "initial": 2.7256,
+    "ioc_count": 0,
+    "layers": [
+      {
+        "confidence": 1.0,
+        "depth": 0,
+        "entropy": 2.7256,
+        "transform": "input"
+      },
+      {
+        "confidence": 0.9347,
+        "depth": 1,
+        "entropy": 3.5879,
+        "transform": "char_codes_octal"
+      }
+    ],
+    "main_chain": [
+      "input",
+      "char_codes_octal"
+    ],
+    "max": 3.5879,
+    "max_depth": 1,
+    "min": 2.7256,
+    "nodes": 2,
+    "powershell_cleaned": false,
+    "transform_steps": 1,
+    "truncated": false
+  },
+  "input": "0110 0145 0154 0154 0157 040 0146 0162 0157 0155 040 0157 0143 0164 0141 0154 040 0143 0150 0141 0162 040 0143 0157 0144 0145 0163",
+  "iocs": [],
+  "tree": {
+    "bytes": 130,
+    "children": [
+      {
+        "bytes": 27,
+        "children": [],
+        "confidence": 0.9347,
+        "depth": 1,
+        "detail": "decoded 27 octal code points",
+        "english_likeness": 0.7695,
+        "entropy": 3.5879,
+        "id": "0.1",
+        "iocs": [],
+        "label": "Character-code decode (octal)",
+        "local_confidence": 0.9347,
+        "notes": [],
+        "output": "Hello from octal char codes",
+        "output_encoding": "text",
+        "printable_ratio": 1.0,
+        "stop_reason": "no-further-transforms",
+        "transform": "char_codes_octal"
+      }
+    ],
+    "confidence": 1.0,
+    "depth": 0,
+    "detail": "130 input bytes",
+    "english_likeness": 0.0,
+    "entropy": 2.7256,
+    "id": "0",
+    "iocs": [],
+    "label": "Input",
+    "local_confidence": 1.0,
+    "notes": [],
+    "output": "0110 0145 0154 0154 0157 040 0146 0162 0157 0155 040 0157 0143 0164 0141 0154 040 0143 0150 0141 0162 040 0143 0157 0144 0145 0163",
+    "output_encoding": "text",
+    "printable_ratio": 1.0,
+    "stop_reason": null,
+    "transform": "input"
+  }
+}

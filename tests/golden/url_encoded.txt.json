@@ -1,0 +1,111 @@
+{
+  "entropy_summary": {
+    "average": 4.8047,
+    "collapse_detected": false,
+    "delta": 0.1726,
+    "final": 4.891,
+    "initial": 4.7184,
+    "ioc_count": 3,
+    "layers": [
+      {
+        "confidence": 1.0,
+        "depth": 0,
+        "entropy": 4.7184,
+        "transform": "input"
+      },
+      {
+        "confidence": 0.97,
+        "depth": 1,
+        "entropy": 4.891,
+        "transform": "url_percent"
+      }
+    ],
+    "main_chain": [
+      "input",
+      "url_percent"
+    ],
+    "max": 4.891,
+    "max_depth": 1,
+    "min": 4.7184,
+    "nodes": 2,
+    "powershell_cleaned": false,
+    "transform_steps": 1,
+    "truncated": false
+  },
+  "input": "URL%20layer%3A%20https%3A%2F%2Fexample.org%2Fsearch%3Fq%3Dhello%20world%26next%3D%2Fadmin%20from%20198.51.100.7",
+  "iocs": [
+    {
+      "layers": [
+        "1:url_percent"
+      ],
+      "type": "url",
+      "value": "https://example.org/search?q=hello"
+    },
+    {
+      "layers": [
+        "1:url_percent"
+      ],
+      "type": "domain",
+      "value": "example.org"
+    },
+    {
+      "layers": [
+        "1:url_percent"
+      ],
+      "type": "ipv4",
+      "value": "198.51.100.7"
+    }
+  ],
+  "tree": {
+    "bytes": 111,
+    "children": [
+      {
+        "bytes": 81,
+        "children": [],
+        "confidence": 0.97,
+        "depth": 1,
+        "detail": "decoded 15 percent escapes",
+        "english_likeness": 0.8421,
+        "entropy": 4.891,
+        "id": "0.1",
+        "iocs": [
+          {
+            "type": "url",
+            "value": "https://example.org/search?q=hello"
+          },
+          {
+            "type": "domain",
+            "value": "example.org"
+          },
+          {
+            "type": "ipv4",
+            "value": "198.51.100.7"
+          }
+        ],
+        "label": "URL / percent decode",
+        "local_confidence": 0.97,
+        "notes": [],
+        "output": "URL layer: https://example.org/search?q=hello world&next=/admin from 198.51.100.7",
+        "output_encoding": "text",
+        "printable_ratio": 1.0,
+        "stop_reason": "no-further-transforms",
+        "transform": "url_percent"
+      }
+    ],
+    "confidence": 1.0,
+    "depth": 0,
+    "detail": "111 input bytes",
+    "english_likeness": 0.7489,
+    "entropy": 4.7184,
+    "id": "0",
+    "iocs": [],
+    "label": "Input",
+    "local_confidence": 1.0,
+    "notes": [],
+    "output": "URL%20layer%3A%20https%3A%2F%2Fexample.org%2Fsearch%3Fq%3Dhello%20world%26next%3D%2Fadmin%20from%20198.51.100.7",
+    "output_encoding": "text",
+    "printable_ratio": 1.0,
+    "stop_reason": null,
+    "transform": "input"
+  }
+}

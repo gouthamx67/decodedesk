@@ -1,0 +1,126 @@
+{
+  "entropy_summary": {
+    "average": 4.6087,
+    "collapse_detected": false,
+    "delta": 0.0,
+    "final": 4.6087,
+    "initial": 4.6087,
+    "ioc_count": 0,
+    "layers": [
+      {
+        "confidence": 1.0,
+        "depth": 0,
+        "entropy": 4.6087,
+        "transform": "input"
+      },
+      {
+        "confidence": 0.6466,
+        "depth": 1,
+        "entropy": 4.6087,
+        "transform": "xor_bruteforce"
+      }
+    ],
+    "main_chain": [
+      "input",
+      "xor_bruteforce"
+    ],
+    "max": 4.6087,
+    "max_depth": 1,
+    "min": 4.6087,
+    "nodes": 2,
+    "powershell_cleaned": false,
+    "transform_steps": 1,
+    "truncated": false
+  },
+  "input": "<binary 73 bytes; hex: c2 d5 c8 ba f6 fb e3 ff e8 ba fe ff f9 f5 fe ff fe a0 ba f2 ee ee ea e9 a0 b5 b5 ff e2 fb f7 ea f6 ff b4 f5 e8 fd b5 e2 f5 e8 ba fb f4 fe ba d9 a0 c6 cf e9 ff e8 e9 c6 ca ef f8 f6 f3 f9 c6 f8 ...>",
+  "iocs": [],
+  "tree": {
+    "bytes": 73,
+    "children": [
+      {
+        "bytes": 73,
+        "children": [],
+        "confidence": 0.6466,
+        "depth": 1,
+        "detail": "256 keys scored; top 5 shown; no auto-selection",
+        "english_likeness": 0.0,
+        "entropy": 4.6087,
+        "id": "0.1",
+        "iocs": [],
+        "label": "Single-byte XOR brute force",
+        "local_confidence": 0.6466,
+        "notes": [
+          "XOR is ambiguous by design: every candidate is listed, none is selected.",
+          "Review printable ratio, English-likeness, and context before trusting a key."
+        ],
+        "output": "[5 XOR candidates ranked; none auto-selected]",
+        "output_encoding": "text",
+        "printable_ratio": 0.0,
+        "stop_reason": "manual-review",
+        "transform": "xor_bruteforce",
+        "xor_candidates": [
+          {
+            "confidence": 0.8981,
+            "english_likeness": 0.7451,
+            "entropy": 4.6087,
+            "key": "0x9a",
+            "key_decimal": 154,
+            "output": "XOR layer decoded: https://example.org/xor and C:\\Users\\Public\\beacon.exe",
+            "printable_ratio": 1.0
+          },
+          {
+            "confidence": 0.8055,
+            "english_likeness": 0.548,
+            "entropy": 4.6087,
+            "key": "0x8b",
+            "key_decimal": 139,
+            "output": "<binary 73 bytes; hex: 49 5e 43 31 7d 70 68 74 63 31 75 74 72 7e 75 74 75 2b 31 79 65 65 61 62 2b 3e 3e 74 69 70 7c 61 7d 74 3f 7e 63 76 3e 69 7e 63 31 70 7f 75 31 52 2b 4d 44 62 74 63 62 4d 41 64 73 7d 78 72 4d 73 ...>",
+            "printable_ratio": 0.9726
+          },
+          {
+            "confidence": 0.7985,
+            "english_likeness": 0.7188,
+            "entropy": 4.6087,
+            "key": "0xba",
+            "key_decimal": 186,
+            "output": "<binary 73 bytes; hex: 78 6f 72 00 4c 41 59 45 52 00 44 45 43 4f 44 45 44 1a 00 48 54 54 50 53 1a 0f 0f 45 58 41 4d 50 4c 45 0e 4f 52 47 0f 58 4f 52 00 41 4e 44 00 63 1a 7c 75 53 45 52 53 7c 70 55 42 4c 49 43 7c 42 ...>",
+            "printable_ratio": 0.8219
+          },
+          {
+            "confidence": 0.7969,
+            "english_likeness": 0.8508,
+            "entropy": 4.6087,
+            "key": "0xc9",
+            "key_decimal": 201,
+            "output": "<binary 73 bytes; hex: 0b 1c 01 73 3f 32 2a 36 21 73 37 36 30 3c 37 36 37 69 73 3b 27 27 23 20 69 7c 7c 36 2b 32 3e 23 3f 36 7d 3c 21 34 7c 2b 3c 21 73 32 3d 37 73 10 69 0f 06 20 36 21 20 0f 03 26 31 3f 3a 30 0f 31 ...>",
+            "printable_ratio": 0.8767
+          },
+          {
+            "confidence": 0.7911,
+            "english_likeness": 0.495,
+            "entropy": 4.6087,
+            "key": "0x9c",
+            "key_decimal": 156,
+            "output": "^IT&jgct&bceibcb<&nrrvu<))c~gkvjc(ita)~it&ghb&E<ZSuctuZVsdjoeZdcgeih(c~c",
+            "printable_ratio": 0.9863
+          }
+        ]
+      }
+    ],
+    "confidence": 1.0,
+    "depth": 0,
+    "detail": "73 input bytes",
+    "english_likeness": 0.0,
+    "entropy": 4.6087,
+    "id": "0",
+    "iocs": [],
+    "label": "Input",
+    "local_confidence": 1.0,
+    "notes": [],
+    "output": "<binary 73 bytes; hex: c2 d5 c8 ba f6 fb e3 ff e8 ba fe ff f9 f5 fe ff fe a0 ba f2 ee ee ea e9 a0 b5 b5 ff e2 fb f7 ea f6 ff b4 f5 e8 fd b5 e2 f5 e8 ba fb f4 fe ba d9 a0 c6 cf e9 ff e8 e9 c6 ca ef f8 f6 f3 f9 c6 f8 ...>",
+    "output_encoding": "binary",
+    "printable_ratio": 0.0,
+    "stop_reason": null,
+    "transform": "input"
+  }
+}

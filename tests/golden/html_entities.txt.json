@@ -1,0 +1,127 @@
+{
+  "entropy_summary": {
+    "average": 4.5556,
+    "collapse_detected": false,
+    "delta": 0.1077,
+    "final": 4.6094,
+    "initial": 4.5017,
+    "ioc_count": 3,
+    "layers": [
+      {
+        "confidence": 1.0,
+        "depth": 0,
+        "entropy": 4.5017,
+        "transform": "input"
+      },
+      {
+        "confidence": 0.97,
+        "depth": 1,
+        "entropy": 4.6094,
+        "transform": "html_entities"
+      }
+    ],
+    "main_chain": [
+      "input",
+      "html_entities"
+    ],
+    "max": 4.6094,
+    "max_depth": 1,
+    "min": 4.5017,
+    "nodes": 2,
+    "powershell_cleaned": false,
+    "transform_steps": 1,
+    "truncated": false
+  },
+  "input": "&lt;div&gt;HTML layer&lt;/div&gt; email analyst@example.org &amp; https://example.org/html",
+  "iocs": [
+    {
+      "layers": [
+        "0:input",
+        "1:html_entities"
+      ],
+      "type": "url",
+      "value": "https://example.org/html"
+    },
+    {
+      "layers": [
+        "0:input",
+        "1:html_entities"
+      ],
+      "type": "domain",
+      "value": "example.org"
+    },
+    {
+      "layers": [
+        "0:input",
+        "1:html_entities"
+      ],
+      "type": "email",
+      "value": "analyst@example.org"
+    }
+  ],
+  "tree": {
+    "bytes": 90,
+    "children": [
+      {
+        "bytes": 74,
+        "children": [],
+        "confidence": 0.97,
+        "depth": 1,
+        "detail": "decoded named/numeric HTML entities",
+        "english_likeness": 0.6945,
+        "entropy": 4.6094,
+        "id": "0.1",
+        "iocs": [
+          {
+            "type": "url",
+            "value": "https://example.org/html"
+          },
+          {
+            "type": "domain",
+            "value": "example.org"
+          },
+          {
+            "type": "email",
+            "value": "analyst@example.org"
+          }
+        ],
+        "label": "HTML entity decode",
+        "local_confidence": 0.97,
+        "notes": [],
+        "output": "<div>HTML layer</div> email analyst@example.org & https://example.org/html",
+        "output_encoding": "text",
+        "printable_ratio": 1.0,
+        "stop_reason": "no-further-transforms",
+        "transform": "html_entities"
+      }
+    ],
+    "confidence": 1.0,
+    "depth": 0,
+    "detail": "90 input bytes",
+    "english_likeness": 0.6315,
+    "entropy": 4.5017,
+    "id": "0",
+    "iocs": [
+      {
+        "type": "url",
+        "value": "https://example.org/html"
+      },
+      {
+        "type": "domain",
+        "value": "example.org"
+      },
+      {
+        "type": "email",
+        "value": "analyst@example.org"
+      }
+    ],
+    "label": "Input",
+    "local_confidence": 1.0,
+    "notes": [],
+    "output": "&lt;div&gt;HTML layer&lt;/div&gt; email analyst@example.org &amp; https://example.org/html",
+    "output_encoding": "text",
+    "printable_ratio": 1.0,
+    "stop_reason": null,
+    "transform": "input"
+  }
+}

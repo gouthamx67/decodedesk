@@ -1,0 +1,100 @@
+{
+  "entropy_summary": {
+    "average": 4.8778,
+    "collapse_detected": false,
+    "delta": -0.6994,
+    "final": 4.5281,
+    "initial": 5.2275,
+    "ioc_count": 2,
+    "layers": [
+      {
+        "confidence": 1.0,
+        "depth": 0,
+        "entropy": 5.2275,
+        "transform": "input"
+      },
+      {
+        "confidence": 0.97,
+        "depth": 1,
+        "entropy": 4.5281,
+        "transform": "gzip_inflate"
+      }
+    ],
+    "main_chain": [
+      "input",
+      "gzip_inflate"
+    ],
+    "max": 5.2275,
+    "max_depth": 1,
+    "min": 4.5281,
+    "nodes": 2,
+    "powershell_cleaned": false,
+    "transform_steps": 1,
+    "truncated": false
+  },
+  "input": "<binary 76 bytes; hex: 1f 8b 08 00 00 00 00 00 02 03 73 af ca 2c 50 c8 49 ac 4c 2d 52 48 49 4d ce 4f 49 4d d1 53 70 4a 4d 4c ce cf b3 52 c8 28 29 29 28 b6 d2 d7 4f ad 48 cc 2d c8 49 d5 cb 2f 4a d7 4f 02 cb d9 67 a6 ...>",
+  "iocs": [
+    {
+      "layers": [
+        "1:gzip_inflate"
+      ],
+      "type": "url",
+      "value": "https://example.org/beacon?id=7"
+    },
+    {
+      "layers": [
+        "1:gzip_inflate"
+      ],
+      "type": "domain",
+      "value": "example.org"
+    }
+  ],
+  "tree": {
+    "bytes": 76,
+    "children": [
+      {
+        "bytes": 59,
+        "children": [],
+        "confidence": 0.97,
+        "depth": 1,
+        "detail": "76 bytes -> 59 bytes (0.8x)",
+        "english_likeness": 0.7364,
+        "entropy": 4.5281,
+        "id": "0.1",
+        "iocs": [
+          {
+            "type": "url",
+            "value": "https://example.org/beacon?id=7"
+          },
+          {
+            "type": "domain",
+            "value": "example.org"
+          }
+        ],
+        "label": "Gzip inflate",
+        "local_confidence": 0.97,
+        "notes": [],
+        "output": "Gzip layer decoded. Beacon: https://example.org/beacon?id=7",
+        "output_encoding": "text",
+        "printable_ratio": 1.0,
+        "stop_reason": "no-further-transforms",
+        "transform": "gzip_inflate"
+      }
+    ],
+    "confidence": 1.0,
+    "depth": 0,
+    "detail": "76 input bytes",
+    "english_likeness": 0.0,
+    "entropy": 5.2275,
+    "id": "0",
+    "iocs": [],
+    "label": "Input",
+    "local_confidence": 1.0,
+    "notes": [],
+    "output": "<binary 76 bytes; hex: 1f 8b 08 00 00 00 00 00 02 03 73 af ca 2c 50 c8 49 ac 4c 2d 52 48 49 4d ce 4f 49 4d d1 53 70 4a 4d 4c ce cf b3 52 c8 28 29 29 28 b6 d2 d7 4f ad 48 cc 2d c8 49 d5 cb 2f 4a d7 4f 02 cb d9 67 a6 ...>",
+    "output_encoding": "binary",
+    "printable_ratio": 0.4605,
+    "stop_reason": null,
+    "transform": "input"
+  }
+}

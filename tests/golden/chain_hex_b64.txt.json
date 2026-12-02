@@ -1,0 +1,138 @@
+{
+  "entropy_summary": {
+    "average": 4.2946,
+    "collapse_detected": false,
+    "delta": 0.8404,
+    "final": 4.2349,
+    "initial": 3.3945,
+    "ioc_count": 3,
+    "layers": [
+      {
+        "confidence": 1.0,
+        "depth": 0,
+        "entropy": 3.3945,
+        "transform": "input"
+      },
+      {
+        "confidence": 0.9363,
+        "depth": 1,
+        "entropy": 5.2544,
+        "transform": "hex"
+      },
+      {
+        "confidence": 0.9465,
+        "depth": 2,
+        "entropy": 4.2349,
+        "transform": "base64"
+      }
+    ],
+    "main_chain": [
+      "input",
+      "hex",
+      "base64"
+    ],
+    "max": 5.2544,
+    "max_depth": 2,
+    "min": 3.3945,
+    "nodes": 3,
+    "powershell_cleaned": false,
+    "transform_steps": 2,
+    "truncated": false
+  },
+  "input": "534756344948526f5a573467596d467a5a5459304f69426f64485277637a6f764c325634595731776247557562334a6e4c32356c6333526c5a434268626d516759575274615735415a586868625842735a5335755a58513d",
+  "iocs": [
+    {
+      "layers": [
+        "2:base64"
+      ],
+      "type": "url",
+      "value": "https://example.org/nested"
+    },
+    {
+      "layers": [
+        "2:base64"
+      ],
+      "type": "domain",
+      "value": "example.org"
+    },
+    {
+      "layers": [
+        "2:base64"
+      ],
+      "type": "email",
+      "value": "admin@example.net"
+    }
+  ],
+  "tree": {
+    "bytes": 176,
+    "children": [
+      {
+        "bytes": 88,
+        "children": [
+          {
+            "bytes": 65,
+            "children": [],
+            "confidence": 0.9465,
+            "depth": 2,
+            "detail": "standard base64, 88 chars -> 65 bytes",
+            "english_likeness": 0.7727,
+            "entropy": 4.2349,
+            "id": "0.1.1",
+            "iocs": [
+              {
+                "type": "url",
+                "value": "https://example.org/nested"
+              },
+              {
+                "type": "domain",
+                "value": "example.org"
+              },
+              {
+                "type": "email",
+                "value": "admin@example.net"
+              }
+            ],
+            "label": "Base64 decode",
+            "local_confidence": 0.97,
+            "notes": [],
+            "output": "Hex then base64: https://example.org/nested and admin@example.net",
+            "output_encoding": "text",
+            "printable_ratio": 1.0,
+            "stop_reason": "no-further-transforms",
+            "transform": "base64"
+          }
+        ],
+        "confidence": 0.9363,
+        "depth": 1,
+        "detail": "176 hex chars -> 88 bytes",
+        "english_likeness": 0.2818,
+        "entropy": 5.2544,
+        "id": "0.1",
+        "iocs": [],
+        "label": "Hex decode",
+        "local_confidence": 0.9363,
+        "notes": [],
+        "output": "SGV4IHRoZW4gYmFzZTY0OiBodHRwczovL2V4YW1wbGUub3JnL25lc3RlZCBhbmQgYWRtaW5AZXhhbXBsZS5uZXQ=",
+        "output_encoding": "text",
+        "printable_ratio": 1.0,
+        "stop_reason": null,
+        "transform": "hex"
+      }
+    ],
+    "confidence": 1.0,
+    "depth": 0,
+    "detail": "176 input bytes",
+    "english_likeness": 0.0,
+    "entropy": 3.3945,
+    "id": "0",
+    "iocs": [],
+    "label": "Input",
+    "local_confidence": 1.0,
+    "notes": [],
+    "output": "534756344948526f5a573467596d467a5a5459304f69426f64485277637a6f764c325634595731776247557562334a6e4c32356c6333526c5a434268626d516759575274615735415a586868625842735a5335755a58513d",
+    "output_encoding": "text",
+    "printable_ratio": 1.0,
+    "stop_reason": null,
+    "transform": "input"
+  }
+}

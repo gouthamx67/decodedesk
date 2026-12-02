@@ -1,0 +1,76 @@
+{
+  "entropy_summary": {
+    "average": 4.2162,
+    "collapse_detected": false,
+    "delta": 0.0,
+    "final": 4.2162,
+    "initial": 4.2162,
+    "ioc_count": 0,
+    "layers": [
+      {
+        "confidence": 1.0,
+        "depth": 0,
+        "entropy": 4.2162,
+        "transform": "input"
+      },
+      {
+        "confidence": 0.8898,
+        "depth": 1,
+        "entropy": 4.2162,
+        "transform": "rot13"
+      }
+    ],
+    "main_chain": [
+      "input",
+      "rot13"
+    ],
+    "max": 4.2162,
+    "max_depth": 1,
+    "min": 4.2162,
+    "nodes": 2,
+    "powershell_cleaned": false,
+    "transform_steps": 1,
+    "truncated": false
+  },
+  "input": "Uryyb sebz EBG13! Gur frperg vf uvqqra va ynlref.",
+  "iocs": [],
+  "tree": {
+    "bytes": 49,
+    "children": [
+      {
+        "bytes": 49,
+        "children": [],
+        "confidence": 0.8898,
+        "depth": 1,
+        "detail": "English-likeness 0.40 -> 0.91",
+        "english_likeness": 0.9124,
+        "entropy": 4.2162,
+        "id": "0.1",
+        "iocs": [],
+        "label": "ROT13 decode",
+        "local_confidence": 0.8898,
+        "notes": [],
+        "output": "Hello from ROT13! The secret is hidden in layers.",
+        "output_encoding": "text",
+        "printable_ratio": 1.0,
+        "stop_reason": "no-further-transforms",
+        "transform": "rot13"
+      }
+    ],
+    "confidence": 1.0,
+    "depth": 0,
+    "detail": "49 input bytes",
+    "english_likeness": 0.3992,
+    "entropy": 4.2162,
+    "id": "0",
+    "iocs": [],
+    "label": "Input",
+    "local_confidence": 1.0,
+    "notes": [],
+    "output": "Uryyb sebz EBG13! Gur frperg vf uvqqra va ynlref.",
+    "output_encoding": "text",
+    "printable_ratio": 1.0,
+    "stop_reason": null,
+    "transform": "input"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "entropy_summary": {
+    "average": 3.3978,
+    "collapse_detected": false,
+    "delta": 0.6206,
+    "final": 3.7081,
+    "initial": 3.0875,
+    "ioc_count": 0,
+    "layers": [
+      {
+        "confidence": 1.0,
+        "depth": 0,
+        "entropy": 3.0875,
+        "transform": "input"
+      },
+      {
+        "confidence": 0.8919,
+        "depth": 1,
+        "entropy": 3.7081,
+        "transform": "hex_escapes"
+      }
+    ],
+    "main_chain": [
+      "input",
+      "hex_escapes"
+    ],
+    "max": 3.7081,
+    "max_depth": 1,
+    "min": 3.0875,
+    "nodes": 2,
+    "powershell_cleaned": false,
+    "transform_steps": 1,
+    "truncated": false
+  },
+  "input": "\\x48\\x65\\x6c\\x6c\\x6f\\x20\\x66\\x72\\x6f\\x6d\\x20\\x68\\x65\\x78\\x20\\x65\\x73\\x63\\x61\\x70\\x65\\x73\\x21",
+  "iocs": [],
+  "tree": {
+    "bytes": 92,
+    "children": [
+      {
+        "bytes": 23,
+        "children": [],
+        "confidence": 0.8919,
+        "depth": 1,
+        "detail": "resolved 23 escape sequences",
+        "english_likeness": 0.786,
+        "entropy": 3.7081,
+        "id": "0.1",
+        "iocs": [],
+        "label": "Hex string-escape decode",
+        "local_confidence": 0.8919,
+        "notes": [],
+        "output": "Hello from hex escapes!",
+        "output_encoding": "text",
+        "printable_ratio": 1.0,
+        "stop_reason": "no-further-transforms",
+        "transform": "hex_escapes"
+      }
+    ],
+    "confidence": 1.0,
+    "depth": 0,
+    "detail": "92 input bytes",
+    "english_likeness": 0.0,
+    "entropy": 3.0875,
+    "id": "0",
+    "iocs": [],
+    "label": "Input",
+    "local_confidence": 1.0,
+    "notes": [],
+    "output": "\\x48\\x65\\x6c\\x6c\\x6f\\x20\\x66\\x72\\x6f\\x6d\\x20\\x68\\x65\\x78\\x20\\x65\\x73\\x63\\x61\\x70\\x65\\x73\\x21",
+    "output_encoding": "text",
+    "printable_ratio": 1.0,
+    "stop_reason": null,
+    "transform": "input"
+  }
+}

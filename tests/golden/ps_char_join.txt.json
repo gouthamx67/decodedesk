@@ -1,0 +1,198 @@
+{
+  "entropy_summary": {
+    "average": 5.2184,
+    "collapse_detected": false,
+    "delta": -0.2504,
+    "final": 5.0932,
+    "initial": 5.3436,
+    "ioc_count": 5,
+    "layers": [
+      {
+        "confidence": 1.0,
+        "depth": 0,
+        "entropy": 5.3436,
+        "transform": "input"
+      },
+      {
+        "confidence": 0.93,
+        "depth": 1,
+        "entropy": 5.0932,
+        "transform": "powershell_deobfuscate"
+      }
+    ],
+    "main_chain": [
+      "input",
+      "powershell_deobfuscate"
+    ],
+    "max": 5.3436,
+    "max_depth": 1,
+    "min": 5.0932,
+    "nodes": 2,
+    "powershell_cleaned": true,
+    "transform_steps": 1,
+    "truncated": false
+  },
+  "input": "& ([char]73 + [char]69 + [char]88) ([char[]](0x28,0x4E,0x65,0x77,0x2D,0x4F,0x62,0x6A,0x65,0x63,0x74,0x20,0x4E,0x65,0x74,0x2E,0x57,0x65,0x62,0x43,0x6C,0x69,0x65,0x6E,0x74,0x29) -join '')\n$url = 'hXXp://char.example.net/stage2.ps1' -replace 'XX','tt'\n$reg = 'HKCU\\SoftwQQare\\Microsoft\\Windows\\CurrentVersion\\Run' -replace 'QQ',''\n$drop = 'C:\\Users\\Public\\updater.exe'\n",
+  "iocs": [
+    {
+      "layers": [
+        "0:input",
+        "1:powershell_deobfuscate"
+      ],
+      "type": "domain",
+      "value": "char.example.net"
+    },
+    {
+      "layers": [
+        "0:input",
+        "1:powershell_deobfuscate"
+      ],
+      "type": "windows_path",
+      "value": "C:\\Users\\Public\\updater.exe"
+    },
+    {
+      "layers": [
+        "0:input"
+      ],
+      "type": "registry_key",
+      "value": "HKCU\\SoftwQQare\\Microsoft\\Windows\\CurrentVersion\\Run"
+    },
+    {
+      "layers": [
+        "1:powershell_deobfuscate"
+      ],
+      "type": "url",
+      "value": "http://char.example.net/stage2.ps1"
+    },
+    {
+      "layers": [
+        "1:powershell_deobfuscate"
+      ],
+      "type": "registry_key",
+      "value": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run"
+    }
+  ],
+  "tree": {
+    "bytes": 366,
+    "children": [
+      {
+        "bytes": 169,
+        "children": [],
+        "confidence": 0.93,
+        "depth": 1,
+        "detail": "6 static transforms; script not executed",
+        "english_likeness": 0.7599,
+        "entropy": 5.0932,
+        "id": "0.1",
+        "iocs": [
+          {
+            "type": "url",
+            "value": "http://char.example.net/stage2.ps1"
+          },
+          {
+            "type": "domain",
+            "value": "char.example.net"
+          },
+          {
+            "type": "windows_path",
+            "value": "C:\\Users\\Public\\updater.exe"
+          },
+          {
+            "type": "registry_key",
+            "value": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run"
+          }
+        ],
+        "label": "PowerShell static cleanup",
+        "local_confidence": 0.93,
+        "notes": [],
+        "output": "(New-Object Net.WebClient)\n$url = 'http://char.example.net/stage2.ps1'\n$reg = 'HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run'\n$drop = 'C:\\Users\\Public\\updater.exe'\n",
+        "output_encoding": "text",
+        "powershell": {
+          "cleaned_script": "(New-Object Net.WebClient)\n$url = 'http://char.example.net/stage2.ps1'\n$reg = 'HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run'\n$drop = 'C:\\Users\\Public\\updater.exe'\n",
+          "detected_indicators": [
+            "[char] construction",
+            "-join",
+            "-replace"
+          ],
+          "transformed": true,
+          "transforms": [
+            {
+              "action": "resolve_char_codes",
+              "after": "& ('IEX') ([char[]](0x28,0x4E,0x65,0x77,0x2D,0x4F,0x62,0x6A,0x65,0x63,0x74,0x20,0x4E,0x65,0x74,0x2E,0x57,0x65,0x62,0x43,0x6C,0x69,0x65,0x6E,0x74,0x29) -join '')\n$url = 'hXXp://char.example.net/stage2.ps1' -replace 'XX','tt'\n$reg = 'HKCU\\SoftwQQare\\Microsoft\\Windows\\CurrentVersion...",
+              "before": "& ([char]73 + [char]69 + [char]88) ([char[]](0x28,0x4E,0x65,0x77,0x2D,0x4F,0x62,0x6A,0x65,0x63,0x74,0x20,0x4E,0x65,0x74,0x2E,0x57,0x65,0x62,0x43,0x6C,0x69,0x65,0x6E,0x74,0x29) -join '')\n$url = 'hXXp://char.example.net/stage2.ps1' -replace 'XX','tt'\n$reg = 'HKCU\\SoftwQQare\\Microso...",
+              "explanation": "Resolved 1 [char] code-point expression(s).",
+              "step": 1
+            },
+            {
+              "action": "resolve_char_arrays",
+              "after": "& ('IEX') ('(New-Object Net.WebClient)' -join '')\n$url = 'hXXp://char.example.net/stage2.ps1' -replace 'XX','tt'\n$reg = 'HKCU\\SoftwQQare\\Microsoft\\Windows\\CurrentVersion\\Run' -replace 'QQ',''\n$drop = 'C:\\Users\\Public\\updater.exe'\n",
+              "before": "& ('IEX') ([char[]](0x28,0x4E,0x65,0x77,0x2D,0x4F,0x62,0x6A,0x65,0x63,0x74,0x20,0x4E,0x65,0x74,0x2E,0x57,0x65,0x62,0x43,0x6C,0x69,0x65,0x6E,0x74,0x29) -join '')\n$url = 'hXXp://char.example.net/stage2.ps1' -replace 'XX','tt'\n$reg = 'HKCU\\SoftwQQare\\Microsoft\\Windows\\CurrentVersion...",
+              "explanation": "Resolved 1 [char[]] array literal(s).",
+              "step": 2
+            },
+            {
+              "action": "resolve_join",
+              "after": "& ('IEX') ('(New-Object Net.WebClient)')\n$url = 'hXXp://char.example.net/stage2.ps1' -replace 'XX','tt'\n$reg = 'HKCU\\SoftwQQare\\Microsoft\\Windows\\CurrentVersion\\Run' -replace 'QQ',''\n$drop = 'C:\\Users\\Public\\updater.exe'\n",
+              "before": "& ('IEX') ('(New-Object Net.WebClient)' -join '')\n$url = 'hXXp://char.example.net/stage2.ps1' -replace 'XX','tt'\n$reg = 'HKCU\\SoftwQQare\\Microsoft\\Windows\\CurrentVersion\\Run' -replace 'QQ',''\n$drop = 'C:\\Users\\Public\\updater.exe'\n",
+              "explanation": "Resolved 1 -join expression(s).",
+              "step": 3
+            },
+            {
+              "action": "resolve_replace",
+              "after": "& ('IEX') ('(New-Object Net.WebClient)')\n$url = 'http://char.example.net/stage2.ps1'\n$reg = 'HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run'\n$drop = 'C:\\Users\\Public\\updater.exe'\n",
+              "before": "& ('IEX') ('(New-Object Net.WebClient)')\n$url = 'hXXp://char.example.net/stage2.ps1' -replace 'XX','tt'\n$reg = 'HKCU\\SoftwQQare\\Microsoft\\Windows\\CurrentVersion\\Run' -replace 'QQ',''\n$drop = 'C:\\Users\\Public\\updater.exe'\n",
+              "explanation": "Applied 2 -replace noise-removal rule(s).",
+              "step": 4
+            },
+            {
+              "action": "resolve_call_operator",
+              "after": "IEX ('(New-Object Net.WebClient)')\n$url = 'http://char.example.net/stage2.ps1'\n$reg = 'HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run'\n$drop = 'C:\\Users\\Public\\updater.exe'\n",
+              "before": "& ('IEX') ('(New-Object Net.WebClient)')\n$url = 'http://char.example.net/stage2.ps1'\n$reg = 'HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run'\n$drop = 'C:\\Users\\Public\\updater.exe'\n",
+              "explanation": "Removed 1 call operator around constant string(s).",
+              "step": 5
+            },
+            {
+              "action": "unwrap_iex",
+              "after": "(New-Object Net.WebClient)\n$url = 'http://char.example.net/stage2.ps1'\n$reg = 'HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run'\n$drop = 'C:\\Users\\Public\\updater.exe'\n",
+              "before": "IEX ('(New-Object Net.WebClient)')\n$url = 'http://char.example.net/stage2.ps1'\n$reg = 'HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run'\n$drop = 'C:\\Users\\Public\\updater.exe'\n",
+              "explanation": "Unwrapped 1 IEX/Invoke-Expression layer(s); content shown, not executed.",
+              "step": 6
+            }
+          ],
+          "warnings": []
+        },
+        "printable_ratio": 1.0,
+        "stop_reason": "terminal-transform",
+        "transform": "powershell_deobfuscate"
+      }
+    ],
+    "confidence": 1.0,
+    "depth": 0,
+    "detail": "366 input bytes",
+    "english_likeness": 0.7063,
+    "entropy": 5.3436,
+    "id": "0",
+    "iocs": [
+      {
+        "type": "domain",
+        "value": "char.example.net"
+      },
+      {
+        "type": "windows_path",
+        "value": "C:\\Users\\Public\\updater.exe"
+      },
+      {
+        "type": "registry_key",
+        "value": "HKCU\\SoftwQQare\\Microsoft\\Windows\\CurrentVersion\\Run"
+      }
+    ],
+    "label": "Input",
+    "local_confidence": 1.0,
+    "notes": [],
+    "output": "& ([char]73 + [char]69 + [char]88) ([char[]](0x28,0x4E,0x65,0x77,0x2D,0x4F,0x62,0x6A,0x65,0x63,0x74,0x20,0x4E,0x65,0x74,0x2E,0x57,0x65,0x62,0x43,0x6C,0x69,0x65,0x6E,0x74,0x29) -join '')\n$url = 'hXXp://char.example.net/stage2.ps1' -replace 'XX','tt'\n$reg = 'HKCU\\SoftwQQare\\Microsoft\\Windows\\CurrentVersion\\Run' -replace 'QQ',''\n$drop = 'C:\\Users\\Public\\updater.exe'\n",
+    "output_encoding": "text",
+    "printable_ratio": 1.0,
+    "stop_reason": null,
+    "transform": "input"
+  }
+}

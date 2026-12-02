@@ -1,0 +1,76 @@
+{
+  "entropy_summary": {
+    "average": 3.1834,
+    "collapse_detected": false,
+    "delta": 0.9341,
+    "final": 3.6504,
+    "initial": 2.7163,
+    "ioc_count": 0,
+    "layers": [
+      {
+        "confidence": 1.0,
+        "depth": 0,
+        "entropy": 2.7163,
+        "transform": "input"
+      },
+      {
+        "confidence": 0.9155,
+        "depth": 1,
+        "entropy": 3.6504,
+        "transform": "char_codes_decimal"
+      }
+    ],
+    "main_chain": [
+      "input",
+      "char_codes_decimal"
+    ],
+    "max": 3.6504,
+    "max_depth": 1,
+    "min": 2.7163,
+    "nodes": 2,
+    "powershell_cleaned": false,
+    "transform_steps": 1,
+    "truncated": false
+  },
+  "input": "72 101 108 108 111 32 102 114 111 109 32 100 101 99 105 109 97 108 32 99 104 97 114 32 99 111 100 101 115",
+  "iocs": [],
+  "tree": {
+    "bytes": 105,
+    "children": [
+      {
+        "bytes": 29,
+        "children": [],
+        "confidence": 0.9155,
+        "depth": 1,
+        "detail": "decoded 29 decimal code points",
+        "english_likeness": 0.7683,
+        "entropy": 3.6504,
+        "id": "0.1",
+        "iocs": [],
+        "label": "Character-code decode (decimal)",
+        "local_confidence": 0.9155,
+        "notes": [],
+        "output": "Hello from decimal char codes",
+        "output_encoding": "text",
+        "printable_ratio": 1.0,
+        "stop_reason": "no-further-transforms",
+        "transform": "char_codes_decimal"
+      }
+    ],
+    "confidence": 1.0,
+    "depth": 0,
+    "detail": "105 input bytes",
+    "english_likeness": 0.0,
+    "entropy": 2.7163,
+    "id": "0",
+    "iocs": [],
+    "label": "Input",
+    "local_confidence": 1.0,
+    "notes": [],
+    "output": "72 101 108 108 111 32 102 114 111 109 32 100 101 99 105 109 97 108 32 99 104 97 114 32 99 111 100 101 115",
+    "output_encoding": "text",
+    "printable_ratio": 1.0,
+    "stop_reason": null,
+    "transform": "input"
+  }
+}

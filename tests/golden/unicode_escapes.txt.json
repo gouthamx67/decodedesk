@@ -1,0 +1,76 @@
+{
+  "entropy_summary": {
+    "average": 3.3207,
+    "collapse_detected": false,
+    "delta": 0.951,
+    "final": 3.7962,
+    "initial": 2.8452,
+    "ioc_count": 0,
+    "layers": [
+      {
+        "confidence": 1.0,
+        "depth": 0,
+        "entropy": 2.8452,
+        "transform": "input"
+      },
+      {
+        "confidence": 0.9053,
+        "depth": 1,
+        "entropy": 3.7962,
+        "transform": "unicode_escapes"
+      }
+    ],
+    "main_chain": [
+      "input",
+      "unicode_escapes"
+    ],
+    "max": 3.7962,
+    "max_depth": 1,
+    "min": 2.8452,
+    "nodes": 2,
+    "powershell_cleaned": false,
+    "transform_steps": 1,
+    "truncated": false
+  },
+  "input": "\\u0048\\u0065\\u006c\\u006c\\u006f\\u0020\\u0066\\u0072\\u006f\\u006d\\u0020\\u0075\\u006e\\u0069\\u0063\\u006f\\u0064\\u0065\\u0020\\u0065\\u0073\\u0063\\u0061\\u0070\\u0065\\u0073",
+  "iocs": [],
+  "tree": {
+    "bytes": 156,
+    "children": [
+      {
+        "bytes": 26,
+        "children": [],
+        "confidence": 0.9053,
+        "depth": 1,
+        "detail": "resolved 26 escape sequences",
+        "english_likeness": 0.8152,
+        "entropy": 3.7962,
+        "id": "0.1",
+        "iocs": [],
+        "label": "Unicode escape decode",
+        "local_confidence": 0.9053,
+        "notes": [],
+        "output": "Hello from unicode escapes",
+        "output_encoding": "text",
+        "printable_ratio": 1.0,
+        "stop_reason": "no-further-transforms",
+        "transform": "unicode_escapes"
+      }
+    ],
+    "confidence": 1.0,
+    "depth": 0,
+    "detail": "156 input bytes",
+    "english_likeness": 0.0,
+    "entropy": 2.8452,
+    "id": "0",
+    "iocs": [],
+    "label": "Input",
+    "local_confidence": 1.0,
+    "notes": [],
+    "output": "\\u0048\\u0065\\u006c\\u006c\\u006f\\u0020\\u0066\\u0072\\u006f\\u006d\\u0020\\u0075\\u006e\\u0069\\u0063\\u006f\\u0064\\u0065\\u0020\\u0065\\u0073\\u0063\\u0061\\u0070\\u0065\\u0073",
+    "output_encoding": "text",
+    "printable_ratio": 1.0,
+    "stop_reason": null,
+    "transform": "input"
+  }
+}

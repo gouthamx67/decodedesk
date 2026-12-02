@@ -1,0 +1,111 @@
+{
+  "entropy_summary": {
+    "average": 3.9722,
+    "collapse_detected": false,
+    "delta": 1.054,
+    "final": 4.4992,
+    "initial": 3.4452,
+    "ioc_count": 3,
+    "layers": [
+      {
+        "confidence": 1.0,
+        "depth": 0,
+        "entropy": 3.4452,
+        "transform": "input"
+      },
+      {
+        "confidence": 0.97,
+        "depth": 1,
+        "entropy": 4.4992,
+        "transform": "hex"
+      }
+    ],
+    "main_chain": [
+      "input",
+      "hex"
+    ],
+    "max": 4.4992,
+    "max_depth": 1,
+    "min": 3.4452,
+    "nodes": 2,
+    "powershell_cleaned": false,
+    "transform_steps": 1,
+    "truncated": false
+  },
+  "input": "486578206c61796572206465636f6465643a20433a5c57696e646f77735c54656d705c696e766f6963652e65786520616e642068747470733a2f2f6578616d706c652e6f72672f686578",
+  "iocs": [
+    {
+      "layers": [
+        "1:hex"
+      ],
+      "type": "url",
+      "value": "https://example.org/hex"
+    },
+    {
+      "layers": [
+        "1:hex"
+      ],
+      "type": "domain",
+      "value": "example.org"
+    },
+    {
+      "layers": [
+        "1:hex"
+      ],
+      "type": "windows_path",
+      "value": "C:\\Windows\\Temp\\invoice.exe"
+    }
+  ],
+  "tree": {
+    "bytes": 148,
+    "children": [
+      {
+        "bytes": 74,
+        "children": [],
+        "confidence": 0.97,
+        "depth": 1,
+        "detail": "148 hex chars -> 74 bytes",
+        "english_likeness": 0.7478,
+        "entropy": 4.4992,
+        "id": "0.1",
+        "iocs": [
+          {
+            "type": "url",
+            "value": "https://example.org/hex"
+          },
+          {
+            "type": "domain",
+            "value": "example.org"
+          },
+          {
+            "type": "windows_path",
+            "value": "C:\\Windows\\Temp\\invoice.exe"
+          }
+        ],
+        "label": "Hex decode",
+        "local_confidence": 0.97,
+        "notes": [],
+        "output": "Hex layer decoded: C:\\Windows\\Temp\\invoice.exe and https://example.org/hex",
+        "output_encoding": "text",
+        "printable_ratio": 1.0,
+        "stop_reason": "no-further-transforms",
+        "transform": "hex"
+      }
+    ],
+    "confidence": 1.0,
+    "depth": 0,
+    "detail": "148 input bytes",
+    "english_likeness": 0.0,
+    "entropy": 3.4452,
+    "id": "0",
+    "iocs": [],
+    "label": "Input",
+    "local_confidence": 1.0,
+    "notes": [],
+    "output": "486578206c61796572206465636f6465643a20433a5c57696e646f77735c54656d705c696e766f6963652e65786520616e642068747470733a2f2f6578616d706c652e6f72672f686578",
+    "output_encoding": "text",
+    "printable_ratio": 1.0,
+    "stop_reason": null,
+    "transform": "input"
+  }
+}

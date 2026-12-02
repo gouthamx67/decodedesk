@@ -1,0 +1,138 @@
+{
+  "entropy_summary": {
+    "average": 5.2699,
+    "collapse_detected": false,
+    "delta": -0.6905,
+    "final": 4.6515,
+    "initial": 5.3419,
+    "ioc_count": 3,
+    "layers": [
+      {
+        "confidence": 1.0,
+        "depth": 0,
+        "entropy": 5.3419,
+        "transform": "input"
+      },
+      {
+        "confidence": 0.97,
+        "depth": 1,
+        "entropy": 5.8162,
+        "transform": "base64"
+      },
+      {
+        "confidence": 0.9589,
+        "depth": 2,
+        "entropy": 4.6515,
+        "transform": "gzip_inflate"
+      }
+    ],
+    "main_chain": [
+      "input",
+      "base64",
+      "gzip_inflate"
+    ],
+    "max": 5.8162,
+    "max_depth": 2,
+    "min": 4.6515,
+    "nodes": 3,
+    "powershell_cleaned": false,
+    "transform_steps": 2,
+    "truncated": false
+  },
+  "input": "H4sIAAAAAAACAwXByRGAIAwAwFZSQcLhiyLsIUpEZzgykId27+4uyySD8lcH5wS3ma5EdOaO8nLTKjhmoWVcJODxdLjmaBBcRIfeR9zCD/OqJp1EAAAA",
+  "iocs": [
+    {
+      "layers": [
+        "2:gzip_inflate"
+      ],
+      "type": "url",
+      "value": "https://cdn.example.org/stage2.bin"
+    },
+    {
+      "layers": [
+        "2:gzip_inflate"
+      ],
+      "type": "domain",
+      "value": "cdn.example.org"
+    },
+    {
+      "layers": [
+        "2:gzip_inflate"
+      ],
+      "type": "ipv4",
+      "value": "203.0.113.42"
+    }
+  ],
+  "tree": {
+    "bytes": 116,
+    "children": [
+      {
+        "bytes": 87,
+        "children": [
+          {
+            "bytes": 68,
+            "children": [],
+            "confidence": 0.9589,
+            "depth": 2,
+            "detail": "87 bytes -> 68 bytes (0.8x)",
+            "english_likeness": 0.8117,
+            "entropy": 4.6515,
+            "id": "0.1.1",
+            "iocs": [
+              {
+                "type": "url",
+                "value": "https://cdn.example.org/stage2.bin"
+              },
+              {
+                "type": "domain",
+                "value": "cdn.example.org"
+              },
+              {
+                "type": "ipv4",
+                "value": "203.0.113.42"
+              }
+            ],
+            "label": "Gzip inflate",
+            "local_confidence": 0.97,
+            "notes": [],
+            "output": "Nested payload: https://cdn.example.org/stage2.bin from 203.0.113.42",
+            "output_encoding": "text",
+            "printable_ratio": 1.0,
+            "stop_reason": "no-further-transforms",
+            "transform": "gzip_inflate"
+          }
+        ],
+        "confidence": 0.97,
+        "depth": 1,
+        "detail": "standard base64, 116 chars -> 87 compressed bytes",
+        "english_likeness": 0.0,
+        "entropy": 5.8162,
+        "id": "0.1",
+        "iocs": [],
+        "label": "Base64 decode",
+        "local_confidence": 0.97,
+        "notes": [],
+        "output": "<binary 87 bytes; hex: 1f 8b 08 00 00 00 00 00 02 03 05 c1 c9 11 80 20 0c 00 c0 56 52 41 c2 e1 8b 22 ec 21 4a 44 67 38 32 90 87 76 ef ee 2e cb 24 83 f2 57 07 e7 04 b7 99 ae 44 74 e6 8e f2 72 d3 2a 38 66 a1 65 5c 24 ...>",
+        "output_encoding": "binary",
+        "printable_ratio": 0.3563,
+        "stop_reason": null,
+        "transform": "base64"
+      }
+    ],
+    "confidence": 1.0,
+    "depth": 0,
+    "detail": "116 input bytes",
+    "english_likeness": 0.4359,
+    "entropy": 5.3419,
+    "id": "0",
+    "iocs": [],
+    "label": "Input",
+    "local_confidence": 1.0,
+    "notes": [],
+    "output": "H4sIAAAAAAACAwXByRGAIAwAwFZSQcLhiyLsIUpEZzgykId27+4uyySD8lcH5wS3ma5EdOaO8nLTKjhmoWVcJODxdLjmaBBcRIfeR9zCD/OqJp1EAAAA",
+    "output_encoding": "text",
+    "printable_ratio": 1.0,
+    "stop_reason": null,
+    "transform": "input"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "entropy_summary": {
+    "average": 5.2455,
+    "collapse_detected": false,
+    "delta": -0.5221,
+    "final": 4.9844,
+    "initial": 5.5065,
+    "ioc_count": 4,
+    "layers": [
+      {
+        "confidence": 1.0,
+        "depth": 0,
+        "entropy": 5.5065,
+        "transform": "input"
+      },
+      {
+        "confidence": 0.97,
+        "depth": 1,
+        "entropy": 4.9844,
+        "transform": "base64"
+      }
+    ],
+    "main_chain": [
+      "input",
+      "base64"
+    ],
+    "max": 5.5065,
+    "max_depth": 1,
+    "min": 4.9844,
+    "nodes": 2,
+    "powershell_cleaned": false,
+    "transform_steps": 1,
+    "truncated": false
+  },
+  "input": "SGVsbG8gZnJvbSBEZWNvZGVEZXNrISBWaXNpdCBodHRwczovL2V4YW1wbGUub3JnL3BhdGggZm9yIHRoZSByZXBvcnQuIFNIQTI1NiA5Zjg2ZDA4MTg4NGM3ZDY1OWEyZmVhYTBjNTVhZDAxNWEzYmY0ZjFiMmIwYjgyMmNkMTVkNmMxNWIwZjAwYTA4IG1haWwgYW5hbHlzdEBleGFtcGxlLm9yZw==",
+  "iocs": [
+    {
+      "layers": [
+        "1:base64"
+      ],
+      "type": "url",
+      "value": "https://example.org/path"
+    },
+    {
+      "layers": [
+        "1:base64"
+      ],
+      "type": "domain",
+      "value": "example.org"
+    },
+    {
+      "layers": [
+        "1:base64"
+      ],
+      "type": "sha256",
+      "value": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+    },
+    {
+      "layers": [
+        "1:base64"
+      ],
+      "type": "email",
+      "value": "analyst@example.org"
+    }
+  ],
+  "tree": {
+    "bytes": 224,
+    "children": [
+      {
+        "bytes": 166,
+        "children": [],
+        "confidence": 0.97,
+        "depth": 1,
+        "detail": "standard base64, 224 chars -> 166 bytes",
+        "english_likeness": 0.8274,
+        "entropy": 4.9844,
+        "id": "0.1",
+        "iocs": [
+          {
+            "type": "url",
+            "value": "https://example.org/path"
+          },
+          {
+            "type": "domain",
+            "value": "example.org"
+          },
+          {
+            "type": "email",
+            "value": "analyst@example.org"
+          },
+          {
+            "type": "sha256",
+            "value": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+          }
+        ],
+        "label": "Base64 decode",
+        "local_confidence": 0.97,
+        "notes": [],
+        "output": "Hello from DecodeDesk! Visit https://example.org/path for the report. SHA256 9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08 mail analyst@example.org",
+        "output_encoding": "text",
+        "printable_ratio": 1.0,
+        "stop_reason": "no-further-transforms",
+        "transform": "base64"
+      }
+    ],
+    "confidence": 1.0,
+    "depth": 0,
+    "detail": "224 input bytes",
+    "english_likeness": 0.3595,
+    "entropy": 5.5065,
+    "id": "0",
+    "iocs": [],
+    "label": "Input",
+    "local_confidence": 1.0,
+    "notes": [],
+    "output": "SGVsbG8gZnJvbSBEZWNvZGVEZXNrISBWaXNpdCBodHRwczovL2V4YW1wbGUub3JnL3BhdGggZm9yIHRoZSByZXBvcnQuIFNIQTI1NiA5Zjg2ZDA4MTg4NGM3ZDY1OWEyZmVhYTBjNTVhZDAxNWEzYmY0ZjFiMmIwYjgyMmNkMTVkNmMxNWIwZjAwYTA4IG1haWwgYW5hbHlzdEBleGFtcGxlLm9yZw==",
+    "output_encoding": "text",
+    "printable_ratio": 1.0,
+    "stop_reason": null,
+    "transform": "input"
+  }
+}

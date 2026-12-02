@@ -1,0 +1,89 @@
+{
+  "entropy_summary": {
+    "average": 4.4333,
+    "collapse_detected": false,
+    "delta": -0.6145,
+    "final": 4.126,
+    "initial": 4.7405,
+    "ioc_count": 1,
+    "layers": [
+      {
+        "confidence": 1.0,
+        "depth": 0,
+        "entropy": 4.7405,
+        "transform": "input"
+      },
+      {
+        "confidence": 0.95,
+        "depth": 1,
+        "entropy": 4.126,
+        "transform": "zlib_inflate"
+      }
+    ],
+    "main_chain": [
+      "input",
+      "zlib_inflate"
+    ],
+    "max": 4.7405,
+    "max_depth": 1,
+    "min": 4.126,
+    "nodes": 2,
+    "powershell_cleaned": false,
+    "transform_steps": 1,
+    "truncated": false
+  },
+  "input": "<binary 52 bytes; hex: 78 da 8b ca c9 4c 52 c8 49 ac 4c 2d 52 48 49 4d ce 4f 49 4d d1 53 f0 c8 2f 2e b1 52 28 2d 48 49 2c 49 d5 4b ad 48 cc 2d c8 49 d5 cb 4b 2d 01 00 64 49 10 0f>",
+  "iocs": [
+    {
+      "layers": [
+        "1:zlib_inflate"
+      ],
+      "type": "domain",
+      "value": "update.example.net"
+    }
+  ],
+  "tree": {
+    "bytes": 52,
+    "children": [
+      {
+        "bytes": 44,
+        "children": [],
+        "confidence": 0.95,
+        "depth": 1,
+        "detail": "52 bytes -> 44 bytes (0.8x)",
+        "english_likeness": 0.7569,
+        "entropy": 4.126,
+        "id": "0.1",
+        "iocs": [
+          {
+            "type": "domain",
+            "value": "update.example.net"
+          }
+        ],
+        "label": "Zlib inflate",
+        "local_confidence": 0.95,
+        "notes": [],
+        "output": "Zlib layer decoded. Host: update.example.net",
+        "output_encoding": "text",
+        "printable_ratio": 1.0,
+        "stop_reason": "no-further-transforms",
+        "transform": "zlib_inflate"
+      }
+    ],
+    "confidence": 1.0,
+    "depth": 0,
+    "detail": "52 input bytes",
+    "english_likeness": 0.0,
+    "entropy": 4.7405,
+    "id": "0",
+    "iocs": [],
+    "label": "Input",
+    "local_confidence": 1.0,
+    "notes": [],
+    "output": "<binary 52 bytes; hex: 78 da 8b ca c9 4c 52 c8 49 ac 4c 2d 52 48 49 4d ce 4f 49 4d d1 53 f0 c8 2f 2e b1 52 28 2d 48 49 2c 49 d5 4b ad 48 cc 2d c8 49 d5 cb 4b 2d 01 00 64 49 10 0f>",
+    "output_encoding": "binary",
+    "printable_ratio": 0.5962,
+    "stop_reason": null,
+    "transform": "input"
+  }
+}
