@@ -1,0 +1,874 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>DecodeDesk · offline decoder</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1020'/%3E%3Cpath d='M9 11l-4 5 4 5M23 11l4 5-4 5M18 8l-4 16' stroke='%235eead4' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #070b14;
+  --bg-soft: #0c1220;
+  --panel: #101827;
+  --panel-2: #131d30;
+  --line: #21304a;
+  --line-soft: #1a263c;
+  --text: #e6edf7;
+  --muted: #8ba0bd;
+  --dim: #5d7292;
+  --accent: #5eead4;
+  --accent-2: #38bdf8;
+  --violet: #a78bfa;
+  --amber: #fbbf24;
+  --red: #fb7185;
+  --green: #34d399;
+  --mono: ui-monospace, "SFMono-Regular", "Cascadia Code", "Cascadia Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --radius: 14px;
+  --shadow: 0 18px 60px rgba(0, 0, 0, .38);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background:
+    radial-gradient(1100px 520px at 12% -10%, rgba(56, 189, 248, .12), transparent 62%),
+    radial-gradient(900px 500px at 90% 0%, rgba(167, 139, 250, .10), transparent 60%),
+    radial-gradient(900px 700px at 50% 110%, rgba(94, 234, 212, .06), transparent 60%),
+    var(--bg);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.55;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,.55), transparent 78%);
+}
+a { color: var(--accent-2); }
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+::selection { background: rgba(94, 234, 212, .28); color: #fff; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.wrap { width: min(1220px, calc(100% - 32px)); margin: 0 auto; position: relative; }
+.topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  padding: 22px 0 18px;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.logo {
+  width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
+  background: linear-gradient(145deg, rgba(94,234,212,.17), rgba(56,189,248,.07));
+  border: 1px solid rgba(94,234,212,.28);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 8px 28px rgba(94,234,212,.08);
+}
+.brand h1 { margin: 0; font-size: 20px; letter-spacing: -.02em; font-weight: 700; }
+.brand h1 span { color: var(--accent); }
+.brand p { margin: 2px 0 0; color: var(--muted); font-size: 12.5px; }
+.badges { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.badge {
+  display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px;
+  border: 1px solid var(--line); border-radius: 999px; background: rgba(16, 24, 39, .7);
+  color: var(--muted); font-size: 12px; font-family: var(--mono); white-space: nowrap;
+}
+.badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); }
+.hero {
+  display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(280px, .55fr); gap: 18px;
+  align-items: stretch; padding: 10px 0 22px;
+}
+.panel {
+  background: linear-gradient(180deg, rgba(19,29,48,.86), rgba(12,18,32,.88));
+  border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); backdrop-filter: blur(8px);
+}
+.input-panel { padding: 20px; }
+.panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 12px; }
+.panel-head h2 { margin: 0; font-size: 15px; letter-spacing: .01em; }
+.panel-head p { margin: 3px 0 0; color: var(--muted); font-size: 12.5px; }
+textarea {
+  width: 100%; min-height: 176px; resize: vertical;
+  color: var(--text); background: rgba(5, 9, 17, .72);
+  border: 1px solid var(--line); border-radius: 12px; padding: 14px 15px;
+  font-family: var(--mono); font-size: 13.2px; line-height: 1.62;
+  outline: none; transition: border-color .15s ease, box-shadow .15s ease;
+}
+textarea::placeholder { color: #526785; }
+textarea:focus { border-color: rgba(94,234,212,.65); box-shadow: 0 0 0 3px rgba(94,234,212,.12); }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 13px; }
+.field { display: flex; align-items: center; gap: 9px; padding: 7px 11px; border: 1px solid var(--line); border-radius: 10px; background: rgba(5,9,17,.45); }
+.field label { color: var(--muted); font-size: 12.5px; font-family: var(--mono); }
+input[type="range"] { width: 104px; accent-color: var(--accent); }
+.depth-value { min-width: 18px; text-align: center; font-family: var(--mono); color: var(--accent); font-size: 12.5px; }
+.check { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12.5px; user-select: none; }
+.check input { accent-color: var(--accent); width: 15px; height: 15px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border-radius: 10px; border: 1px solid var(--line); padding: 9px 14px;
+  background: rgba(19,29,48,.75); color: var(--text); font-size: 13px; font-weight: 600;
+  transition: transform .12s ease, border-color .15s ease, background .15s ease;
+}
+.btn:hover { transform: translateY(-1px); border-color: #355075; background: var(--panel-2); }
+.btn:active { transform: translateY(0); }
+.btn:disabled { opacity: .55; cursor: wait; transform: none; }
+.btn-primary {
+  border-color: rgba(94,234,212,.5);
+  background: linear-gradient(135deg, #5eead4, #38bdf8);
+  color: #05121c; box-shadow: 0 8px 24px rgba(56,189,248,.2);
+}
+.btn-primary:hover { background: linear-gradient(135deg, #7ff2e0, #54c9fb); border-color: rgba(94,234,212,.75); }
+.btn-ghost { background: transparent; }
+.btn-small { padding: 5px 9px; font-size: 11.5px; border-radius: 8px; }
+.btn-icon { width: 30px; height: 30px; padding: 0; border-radius: 8px; }
+.hint { color: var(--dim); font-size: 11.5px; margin-left: auto; }
+.examples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.example {
+  border: 1px dashed #2b3d5c; background: rgba(8,13,24,.45);
+  color: var(--muted); border-radius: 999px; padding: 5px 10px; font-size: 11.5px;
+  font-family: var(--mono);
+}
+.example:hover { color: var(--accent); border-color: rgba(94,234,212,.5); }
+.side-panel { padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+.side-panel h2 { margin: 0; font-size: 13px; text-transform: uppercase; letter-spacing: .11em; color: var(--muted); }
+.pipeline { display: grid; gap: 8px; }
+.pipe-row { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 12px; }
+.pipe-row b { color: var(--text); font-weight: 600; }
+.pipe-num { width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center; border: 1px solid var(--line); background: rgba(5,9,17,.45); color: var(--accent); font-family: var(--mono); font-size: 10.5px; flex: 0 0 auto; }
+.side-note { margin-top: auto; border-top: 1px solid var(--line-soft); padding-top: 13px; color: var(--dim); font-size: 11.5px; line-height: 1.6; }
+.side-note strong { color: var(--green); font-weight: 600; }
+.statusline { display: flex; align-items: center; gap: 10px; min-height: 22px; margin: 0 0 6px; color: var(--muted); font-size: 12.5px; }
+.spinner { width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(94,234,212,.2); border-top-color: var(--accent); animation: spin .8s linear infinite; display: none; }
+.loading .spinner { display: inline-block; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.error-box {
+  display: none; margin: 8px 0 18px; padding: 12px 14px; border-radius: 10px;
+  border: 1px solid rgba(251,113,133,.35); background: rgba(251,113,133,.08);
+  color: #fecdd3; font-size: 13px;
+}
+.error-box.show { display: block; }
+.results { display: none; padding-bottom: 60px; }
+.results.show { display: block; }
+.stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 6px 0 18px; }
+.stat { padding: 13px 14px; border: 1px solid var(--line); border-radius: 12px; background: rgba(12,18,32,.7); }
+.stat .label { color: var(--muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: .1em; }
+.stat .value { margin-top: 4px; font-size: 21px; line-height: 1.12; font-weight: 700; font-family: var(--mono); letter-spacing: -.03em; }
+.stat .sub { margin-top: 2px; color: var(--dim); font-size: 10.5px; font-family: var(--mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.accent { color: var(--accent); }
+.violet { color: var(--violet); }
+.amber { color: var(--amber); }
+.green { color: var(--green); }
+.layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, .75fr); gap: 16px; align-items: start; }
+.section { padding: 18px; }
+.section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.section-head h2 { margin: 0; font-size: 15px; }
+.section-head p { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
+.actions { display: flex; gap: 7px; flex-wrap: wrap; justify-content: flex-end; }
+.tree { display: grid; gap: 9px; }
+.node {
+  border: 1px solid var(--line); border-radius: 11px; background: rgba(5,9,17,.42);
+  overflow: hidden;
+}
+.node[open] { border-color: #2b405f; }
+.node summary {
+  list-style: none; cursor: pointer; padding: 11px 12px; display: flex;
+  align-items: center; gap: 10px; flex-wrap: wrap;
+  background: linear-gradient(180deg, rgba(23,35,56,.45), rgba(10,16,28,.2));
+}
+.node summary::-webkit-details-marker { display: none; }
+.node summary::before {
+  content: "▸"; color: var(--dim); font-size: 11px; width: 11px; transition: transform .15s ease;
+}
+.node[open] > summary::before { transform: rotate(90deg); color: var(--accent); }
+.step-badge {
+  font-family: var(--mono); font-size: 10px; padding: 2px 7px; border-radius: 6px;
+  background: rgba(94,234,212,.09); border: 1px solid rgba(94,234,212,.24); color: var(--accent);
+}
+.node-title { font-size: 13px; font-weight: 650; }
+.transform { color: var(--dim); font-family: var(--mono); font-size: 10.5px; }
+.node-meta { margin-left: auto; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.meter { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-family: var(--mono); font-size: 10.5px; }
+.meter i { display: block; width: 42px; height: 5px; border-radius: 99px; background: #1c2a41; overflow: hidden; }
+.meter i b { display: block; height: 100%; border-radius: 99px; background: var(--green); }
+.meter.medium i b { background: var(--amber); }
+.meter.low i b { background: var(--red); }
+.pill { padding: 2px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); font-size: 10px; font-family: var(--mono); }
+.pill.high { color: var(--green); border-color: rgba(52,211,153,.3); background: rgba(52,211,153,.07); }
+.pill.medium { color: var(--amber); border-color: rgba(251,191,36,.3); background: rgba(251,191,36,.07); }
+.pill.low { color: var(--red); border-color: rgba(251,113,133,.3); background: rgba(251,113,133,.07); }
+.copy-btn {
+  border: 1px solid var(--line); background: rgba(8,13,24,.65); color: var(--muted);
+  border-radius: 7px; padding: 3px 7px; font-size: 10px; font-family: var(--mono);
+}
+.copy-btn:hover { color: var(--accent); border-color: rgba(94,234,212,.4); }
+.node-body { padding: 0 12px 12px 33px; }
+.node-detail { color: var(--muted); font-size: 11.5px; margin: 0 0 8px; }
+pre {
+  margin: 0; padding: 11px 12px; border-radius: 9px; border: 1px solid var(--line-soft);
+  background: #060a12; color: #cfe0f5; font-family: var(--mono); font-size: 12px;
+  line-height: 1.55; overflow: auto; max-height: 340px; white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+pre.binary { color: #9eb4d1; }
+pre.powershell { border-color: rgba(167,139,250,.25); background: #080b17; color: #ddd6fe; max-height: 420px; }
+.subhead { display: flex; align-items: center; gap: 8px; margin: 10px 0 5px; color: var(--muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: .1em; }
+.subhead:first-child { margin-top: 0; }
+.node-notes { margin: 8px 0 0; padding-left: 16px; color: var(--amber); font-size: 11.5px; }
+.node-notes li { margin: 2px 0; }
+.ioc-inline { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.ioc-chip { font-family: var(--mono); font-size: 10px; padding: 2px 6px; border-radius: 5px; border: 1px solid var(--line); color: var(--muted); }
+.ioc-chip b { color: var(--accent); font-weight: 600; }
+.children { margin-top: 11px; padding-left: 10px; border-left: 1px dashed #243653; display: grid; gap: 8px; }
+.xor-list { display: grid; gap: 7px; margin-top: 8px; }
+.xor-card { border: 1px solid var(--line-soft); border-radius: 8px; padding: 8px 9px; background: rgba(5,9,17,.45); }
+.xor-head { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+.xor-head b { color: var(--violet); }
+.xor-card pre { margin-top: 6px; max-height: 130px; font-size: 11px; }
+.ioc-panel { position: sticky; top: 16px; }
+.ioc-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.filter {
+  border: 1px solid var(--line); border-radius: 999px; background: transparent;
+  color: var(--muted); font-size: 10.5px; padding: 3px 8px; font-family: var(--mono);
+}
+.filter.active { color: #061219; background: var(--accent); border-color: var(--accent); font-weight: 700; }
+.ioc-list { display: grid; gap: 7px; max-height: 680px; overflow: auto; padding-right: 3px; }
+.ioc-row { border: 1px solid var(--line-soft); border-radius: 9px; padding: 8px 9px; background: rgba(5,9,17,.4); }
+.ioc-row .top { display: flex; align-items: center; gap: 7px; margin-bottom: 5px; }
+.type-pill { font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: .05em; padding: 2px 6px; border-radius: 5px; background: rgba(56,189,248,.08); color: var(--accent-2); border: 1px solid rgba(56,189,248,.22); }
+.type-pill.url { color: var(--amber); border-color: rgba(251,191,36,.28); background: rgba(251,191,36,.07); }
+.type-pill.base64_blob { color: var(--violet); border-color: rgba(167,139,250,.28); background: rgba(167,139,250,.07); }
+.ioc-row .val { font-family: var(--mono); font-size: 11px; color: #d5e4f5; overflow-wrap: anywhere; }
+.layers { margin-top: 5px; color: var(--dim); font-family: var(--mono); font-size: 9.5px; }
+.ioc-row .copy-btn { margin-left: auto; }
+.empty { color: var(--dim); font-size: 12.5px; padding: 10px 0; }
+.ps-section { margin-top: 16px; }
+.ps-banner { display: flex; align-items: center; gap: 9px; padding: 9px 11px; border: 1px solid rgba(167,139,250,.28); background: rgba(167,139,250,.07); border-radius: 9px; color: #ddd6fe; font-size: 12px; margin-bottom: 12px; }
+.ps-steps { margin: 0; padding-left: 0; list-style: none; counter-reset: ps; display: grid; gap: 8px; }
+.ps-step { counter-increment: ps; border: 1px solid var(--line-soft); border-radius: 9px; padding: 9px 11px; background: rgba(5,9,17,.4); }
+.ps-step::before { content: counter(ps); float: left; width: 22px; height: 22px; margin-right: 9px; border-radius: 6px; display: grid; place-items: center; background: rgba(167,139,250,.1); border: 1px solid rgba(167,139,250,.25); color: var(--violet); font-family: var(--mono); font-size: 10px; }
+.ps-action { font-family: var(--mono); font-size: 11px; color: var(--violet); }
+.ps-exp { color: var(--muted); font-size: 11.5px; margin: 2px 0 7px; }
+.scroll-x { overflow-x: auto; }
+.entropy-bars { display: grid; gap: 6px; margin-top: 4px; }
+.ebar { display: grid; grid-template-columns: 120px minmax(50px, 1fr) 48px; gap: 8px; align-items: center; font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+.ebar .track { height: 6px; border-radius: 99px; background: #152238; overflow: hidden; }
+.ebar .fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+.ebar b { text-align: right; font-weight: 400; color: var(--dim); }
+.footer { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding: 20px 0 34px; color: var(--dim); font-size: 11.5px; border-top: 1px solid var(--line-soft); margin-top: 10px; }
+.footer code { color: var(--muted); font-family: var(--mono); }
+.toast {
+  position: fixed; right: 18px; bottom: 18px; z-index: 20; padding: 9px 12px;
+  border: 1px solid rgba(94,234,212,.3); border-radius: 9px;
+  background: #0d1726; color: var(--text); font-size: 12px; box-shadow: var(--shadow);
+  opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .2s ease, transform .2s ease;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+@media (max-width: 980px) {
+  .hero, .layout { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ioc-panel { position: static; }
+}
+@media (max-width: 620px) {
+  .wrap { width: min(100% - 20px, 1220px); }
+  .topbar { align-items: flex-start; flex-direction: column; }
+  .badges { justify-content: flex-start; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .section { padding: 14px; }
+  .node-meta { margin-left: 0; }
+  .hint { display: none; }
+  .node-body { padding-left: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M7 8l-4 4 4 4M17 8l4 4-4 4M14 5l-4 14" stroke="#5eead4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Decode<span>Desk</span></h1>
+        <p>Layer peeling, entropy scoring, and static PowerShell cleanup.</p>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="badge"><span class="dot"></span>100% offline</span>
+      <span class="badge">no code execution</span>
+      <span class="badge">v1.0</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="Decoder input">
+      <div class="panel input-panel">
+        <div class="panel-head">
+          <div>
+            <h2>Paste a suspicious string</h2>
+            <p>Base64, hex, URL, HTML, gzip/zlib, XOR, char codes, or an obfuscated PowerShell one-liner.</p>
+          </div>
+        </div>
+        <form id="decode-form">
+          <label class="sr-only" for="input">String to decode</label>
+          <textarea id="input" spellcheck="false" autocomplete="off" placeholder="Paste encoded text, a file's contents, or an obfuscated PowerShell command…"></textarea>
+          <div class="controls">
+            <div class="field">
+              <label for="depth">depth</label>
+              <input id="depth" type="range" min="1" max="10" value="4">
+              <span class="depth-value" id="depth-value">4</span>
+            </div>
+            <label class="check"><input id="powershell" type="checkbox" checked> PowerShell pass</label>
+            <button class="btn btn-primary" id="decode-btn" type="submit">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Decode
+            </button>
+            <button class="btn btn-ghost" id="clear-btn" type="button">Clear</button>
+            <span class="hint">Ctrl / Cmd + Enter</span>
+          </div>
+        </form>
+        <div class="examples" id="examples" aria-label="Example inputs">
+          <button class="example" data-example="b64gzip" type="button">base64 → gzip</button>
+          <button class="example" data-example="hexb64" type="button">hex → base64</button>
+          <button class="example" data-example="psenc" type="button">encoded PowerShell</button>
+        </div>
+        <div class="statusline" id="statusline" aria-live="polite">
+          <span class="spinner" aria-hidden="true"></span>
+          <span id="status-text">Ready. Nothing leaves this machine.</span>
+        </div>
+        <div class="error-box" id="error-box" role="alert"></div>
+      </div>
+      <aside class="panel side-panel" aria-label="How it works">
+        <h2>Pipeline</h2>
+        <div class="pipeline">
+          <div class="pipe-row"><span class="pipe-num">01</span><span><b>Peel</b> deterministic layers recursively</span></div>
+          <div class="pipe-row"><span class="pipe-num">02</span><span><b>Score</b> entropy, printability, English</span></div>
+          <div class="pipe-row"><span class="pipe-num">03</span><span><b>Clean</b> PowerShell statically</span></div>
+          <div class="pipe-row"><span class="pipe-num">04</span><span><b>Extract</b> IOCs from every layer</span></div>
+        </div>
+        <div class="side-note">
+          <strong>Safety:</strong> no shell, no eval, no subprocess, no network. Binary payloads are bounded and compressed streams are inflation-capped.<br><br>
+          XOR is deliberately ambiguous: the top five keys are ranked and <em>no winner is auto-picked</em>.
+        </div>
+      </aside>
+    </section>
+
+    <section class="results" id="results" aria-live="polite">
+      <div class="stats" id="stats"></div>
+      <div class="layout">
+        <div>
+          <section class="panel section">
+            <div class="section-head">
+              <div>
+                <h2>Decode tree</h2>
+                <p id="tree-subtitle">Each branch stops on cycles, entropy collapse, or the depth limit.</p>
+              </div>
+              <div class="actions">
+                <button class="btn btn-small" id="copy-json" type="button">Copy JSON</button>
+                <button class="btn btn-small" id="download-md" type="button">Download Markdown</button>
+              </div>
+            </div>
+            <div class="tree" id="tree"></div>
+            <div id="powershell-container"></div>
+          </section>
+          <section class="panel section" style="margin-top:16px">
+            <div class="section-head">
+              <div>
+                <h2>Entropy profile</h2>
+                <p>Main chain from the highest-confidence leaf.</p>
+              </div>
+              <span class="pill" id="entropy-delta">Δ</span>
+            </div>
+            <div class="entropy-bars" id="entropy-bars"></div>
+          </section>
+        </div>
+        <aside class="panel section ioc-panel" aria-label="Indicators of compromise">
+          <div class="section-head">
+            <div>
+              <h2>IOCs</h2>
+              <p id="ioc-subtitle">Deduplicated across every decoded layer.</p>
+            </div>
+          </div>
+          <div class="ioc-filters" id="ioc-filters"></div>
+          <div class="ioc-list" id="ioc-list"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>DecodeDesk is static analysis only. Decoded scripts are rendered as text and never executed.</span>
+    <span><code>decodedesk decode --stdin --depth 5 --json</code></span>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  const EXAMPLES = {
+    b64gzip: "H4sIAAAAAAACAwXByRGAIAwAwFZSQcLhiyLsIUpEZzgykId27+4uyySD8lcH5wS3ma5EdOaO8nLTKjhmoWVcJODxdLjmaBBcRIfeR9zCD/OqJp1EAAAA",
+    hexb64: "534756344948526f5a573467596d467a5a5459304f69426f64485277637a6f764c325634595731776247557562334a6e4c32356c6333526c5a434268626d516759575274615735415a586868625842735a5335755a58513d",
+    psenc: "powershell.exe%20-NoProfile%20-WindowStyle%20Hidden%20-EncodedCommand%20SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQAIABOAGUAdAAuAFcAZQBiAEMAbABpAGUAbgB0ACkALgBEAG8AdwBuAGwAbwBhAGQAUwB0AHIAaQBuAGcAKAAnAGgAdAB0AHAAOgAvAC8AbQBhAGwAdwBhAHIAZQAuAGUAeABhAG0AcABsAGUALgBjAG8AbQAvAG8AbgBlAGwAaQBuAGUAcgAuAHAAcwAxACcAKQA%3D"
+  };
+
+  const state = { data: null, iocFilter: "all", markdownPending: false };
+  const $ = (id) => document.getElementById(id);
+  const input = $("input");
+  const depth = $("depth");
+  const depthValue = $("depth-value");
+  const psToggle = $("powershell");
+  const form = $("decode-form");
+  const decodeBtn = $("decode-btn");
+  const statusline = $("statusline");
+  const statusText = $("status-text");
+  const errorBox = $("error-box");
+  const results = $("results");
+  const tree = $("tree");
+  const stats = $("stats");
+  const iocList = $("ioc-list");
+  const iocFilters = $("ioc-filters");
+  const toast = $("toast");
+  let toastTimer = null;
+
+  function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+  }
+
+  function setError(message) {
+    if (!message) {
+      errorBox.textContent = "";
+      errorBox.classList.remove("show");
+      return;
+    }
+    errorBox.textContent = message;
+    errorBox.classList.add("show");
+  }
+
+  function setLoading(loading, message) {
+    decodeBtn.disabled = loading;
+    statusline.classList.toggle("loading", loading);
+    statusText.textContent = message;
+  }
+
+  function copyText(text, label) {
+    const done = () => showToast(label || "Copied");
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+
+  function fallbackCopy(text, done) {
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    try { document.execCommand("copy"); done(); } catch (err) { showToast("Copy failed"); }
+    document.body.removeChild(area);
+  }
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function fmt(value, digits) {
+    return Number(value).toFixed(digits === undefined ? 4 : digits);
+  }
+
+  function confidenceClass(value) {
+    if (value >= 0.75) return "high";
+    if (value >= 0.5) return "medium";
+    return "low";
+  }
+
+  function shortChain(chain) {
+    return (chain || []).map((item) => item === "input" ? "input" : item).join(" → ");
+  }
+
+  function buildStats(data) {
+    stats.textContent = "";
+    const summary = data.entropy_summary;
+    const cards = [
+      ["Transforms", summary.transform_steps, "nodes", summary.nodes, "accent"],
+      ["Unique IOCs", data.iocs.length, "deduplicated", "layers tagged", "amber"],
+      ["Final entropy", fmt(summary.final, 2), "bits / byte", "start " + fmt(summary.initial, 2), "violet"],
+      ["PowerShell", summary.powershell_cleaned ? "cleaned" : "none", "static only", summary.collapse_detected ? "entropy collapse" : "no collapse", summary.powershell_cleaned ? "green" : ""],
+      ["Chain depth", summary.max_depth, "steps", shortChain(summary.main_chain).slice(0, 28), "accent"]
+    ];
+    cards.forEach(([label, value, sub, sub2, color]) => {
+      const card = el("div", "stat");
+      card.appendChild(el("div", "label", label));
+      const valueEl = el("div", "value " + (color || ""), String(value));
+      card.appendChild(valueEl);
+      const subEl = el("div", "sub", [sub, sub2].filter(Boolean).join(" · "));
+      card.appendChild(subEl);
+      stats.appendChild(card);
+    });
+  }
+
+  function buildTree(data) {
+    tree.textContent = "";
+    tree.appendChild(renderNode(data.tree, 0));
+    $("tree-subtitle").textContent =
+      "Input " + data.tree.bytes + " bytes · " + data.entropy_summary.nodes +
+      " nodes · main chain " + shortChain(data.entropy_summary.main_chain);
+  }
+
+  function renderNode(node, index) {
+    const details = document.createElement("details");
+    details.className = "node";
+    if (node.depth < 2) details.open = true;
+
+    const summary = document.createElement("summary");
+    const badge = el("span", "step-badge", node.depth === 0 ? "INPUT" : "L" + node.depth);
+    summary.appendChild(badge);
+    const title = el("span", "node-title", node.label);
+    summary.appendChild(title);
+    summary.appendChild(el("span", "transform", node.transform));
+
+    const meta = el("span", "node-meta");
+    const confClass = confidenceClass(node.confidence);
+    const conf = el("span", "pill " + confClass, "conf " + fmt(node.confidence, 2));
+    meta.appendChild(conf);
+    const meter = el("span", "meter " + confClass);
+    const track = document.createElement("i");
+    const fill = document.createElement("b");
+    fill.style.width = Math.max(0, Math.min(100, node.confidence * 100)) + "%";
+    track.appendChild(fill);
+    meter.appendChild(track);
+    meta.appendChild(meter);
+    meta.appendChild(el("span", "pill", "H " + fmt(node.entropy, 2)));
+    meta.appendChild(el("span", "pill", (node.output_encoding === "text" ? "text" : "binary") + " · " + node.bytes + "B"));
+    if (node.stop_reason) meta.appendChild(el("span", "pill", node.stop_reason));
+    const copy = el("button", "copy-btn", "copy");
+    copy.type = "button";
+    copy.title = "Copy this node's output";
+    copy.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      let text = node.output;
+      if (node.xor_candidates && node.xor_candidates.length) {
+        text = node.xor_candidates.map((candidate) => candidate.key + " " + candidate.output).join("\n\n");
+      }
+      copyText(text, "Node output copied");
+    });
+    meta.appendChild(copy);
+    summary.appendChild(meta);
+    details.appendChild(summary);
+
+    const body = el("div", "node-body");
+    if (node.detail) body.appendChild(el("p", "node-detail", node.detail));
+    const pre = el("pre", node.output_encoding === "binary" ? "binary" : "", node.output);
+    body.appendChild(pre);
+
+    if (node.notes && node.notes.length) {
+      const notes = el("ul", "node-notes");
+      node.notes.forEach((note) => notes.appendChild(el("li", "", note)));
+      body.appendChild(notes);
+    }
+
+    if (node.iocs && node.iocs.length) {
+      const chips = el("div", "ioc-inline");
+      node.iocs.forEach((ioc) => {
+        const chip = el("span", "ioc-chip");
+        const type = el("b", "", ioc.type);
+        chip.appendChild(type);
+        chip.appendChild(document.createTextNode(" " + ioc.value));
+        chips.appendChild(chip);
+      });
+      body.appendChild(chips);
+    }
+
+    if (node.xor_candidates && node.xor_candidates.length) {
+      body.appendChild(el("div", "subhead", "Ranked XOR candidates · no auto-selection"));
+      const list = el("div", "xor-list");
+      node.xor_candidates.forEach((candidate) => {
+        const card = el("div", "xor-card");
+        const head = el("div", "xor-head");
+        head.appendChild(el("b", "", "key " + candidate.key));
+        head.appendChild(el("span", "", "score " + fmt(candidate.confidence, 3)));
+        head.appendChild(el("span", "", "H " + fmt(candidate.entropy, 2)));
+        head.appendChild(el("span", "", "printable " + fmt(candidate.printable, 2)));
+        head.appendChild(el("span", "", "english " + fmt(candidate.english, 2)));
+        const btn = el("button", "copy-btn", "copy");
+        btn.type = "button";
+        btn.addEventListener("click", () => copyText(candidate.output, "XOR candidate copied"));
+        head.appendChild(btn);
+        card.appendChild(head);
+        card.appendChild(el("pre", "", candidate.output));
+        list.appendChild(card);
+      });
+      body.appendChild(list);
+    }
+
+    if (node.children && node.children.length) {
+      const children = el("div", "children");
+      node.children.forEach((child, i) => children.appendChild(renderNode(child, i)));
+      body.appendChild(children);
+    }
+    details.appendChild(body);
+    return details;
+  }
+
+  function findPowershellNodes(node, found) {
+    if (node.powershell) found.push(node);
+    (node.children || []).forEach((child) => findPowershellNodes(child, found));
+    return found;
+  }
+
+  function buildPowershell(data) {
+    const container = $("powershell-container");
+    container.textContent = "";
+    const nodes = findPowershellNodes(data.tree, []);
+    if (!nodes.length) return;
+    const section = el("div", "ps-section");
+    const banner = el("div", "ps-banner");
+    banner.appendChild(el("span", "", "Static reconstruction only. The cleaned script was not executed."));
+    section.appendChild(banner);
+
+    nodes.forEach((node) => {
+      const meta = node.powershell || {};
+      const head = el("div", "section-head");
+      const titleWrap = el("div");
+      titleWrap.appendChild(el("h2", "", "PowerShell cleanup"));
+      titleWrap.appendChild(el("p", "", "Node " + node.id + " · " + (meta.transforms || []).length + " transforms undone"));
+      head.appendChild(titleWrap);
+      const actions = el("div", "actions");
+      const copy = el("button", "btn btn-small", "Copy cleaned script");
+      copy.type = "button";
+      copy.addEventListener("click", () => copyText(meta.cleaned_script || node.output, "Cleaned script copied"));
+      actions.appendChild(copy);
+      head.appendChild(actions);
+      section.appendChild(head);
+      const pre = el("pre", "powershell", meta.cleaned_script || node.output);
+      section.appendChild(pre);
+
+      if (meta.warnings && meta.warnings.length) {
+        const notes = el("ul", "node-notes");
+        meta.warnings.forEach((warning) => notes.appendChild(el("li", "", warning)));
+        section.appendChild(notes);
+      }
+
+      section.appendChild(el("div", "subhead", "Transforms undone"));
+      const list = el("ol", "ps-steps");
+      (meta.transforms || []).forEach((step) => {
+        const item = el("li", "ps-step");
+        item.appendChild(el("div", "ps-action", step.action));
+        item.appendChild(el("div", "ps-exp", step.explanation));
+        const detail = document.createElement("details");
+        const sum = document.createElement("summary");
+        sum.className = "copy-btn";
+        sum.textContent = "before / after";
+        detail.appendChild(sum);
+        detail.appendChild(el("pre", "", "before:\n" + step.before + "\n\nafter:\n" + step.after));
+        item.appendChild(detail);
+        list.appendChild(item);
+      });
+      section.appendChild(list);
+    });
+    container.appendChild(section);
+  }
+
+  function buildEntropy(data) {
+    const bars = $("entropy-bars");
+    bars.textContent = "";
+    const layers = data.entropy_summary.layers || [];
+    layers.forEach((layer, index) => {
+      const row = el("div", "ebar");
+      row.appendChild(el("span", "", (index === 0 ? "input" : layer.transform).slice(0, 18)));
+      const track = el("div", "track");
+      const fill = el("div", "fill");
+      fill.style.width = Math.max(2, Math.min(100, (layer.entropy / 8) * 100)) + "%";
+      track.appendChild(fill);
+      row.appendChild(track);
+      row.appendChild(el("b", "", fmt(layer.entropy, 2) + "b"));
+      bars.appendChild(row);
+    });
+    const delta = data.entropy_summary.delta;
+    $("entropy-delta").textContent = "Δ " + (delta > 0 ? "+" : "") + fmt(delta, 3);
+  }
+
+  function buildIocs(data) {
+    iocFilters.textContent = "";
+    iocList.textContent = "";
+    const iocs = data.iocs || [];
+    $("ioc-subtitle").textContent = iocs.length + " unique · deduplicated across layers";
+    if (!iocs.length) {
+      iocList.appendChild(el("div", "empty", "No indicators extracted from any layer."));
+      return;
+    }
+    const counts = { all: iocs.length };
+    iocs.forEach((ioc) => { counts[ioc.type] = (counts[ioc.type] || 0) + 1; });
+    Object.keys(counts).sort((a, b) => a === "all" ? -1 : b === "all" ? 1 : a.localeCompare(b)).forEach((type) => {
+      const button = el("button", "filter" + (state.iocFilter === type ? " active" : ""), type + " " + counts[type]);
+      button.type = "button";
+      button.addEventListener("click", () => { state.iocFilter = type; buildIocs(data); });
+      iocFilters.appendChild(button);
+    });
+    const visible = state.iocFilter === "all" ? iocs : iocs.filter((ioc) => ioc.type === state.iocFilter);
+    visible.forEach((ioc) => {
+      const row = el("div", "ioc-row");
+      const top = el("div", "top");
+      top.appendChild(el("span", "type-pill " + ioc.type, ioc.type));
+      const copy = el("button", "copy-btn", "copy");
+      copy.type = "button";
+      copy.addEventListener("click", () => copyText(ioc.value, "IOC copied"));
+      top.appendChild(copy);
+      row.appendChild(top);
+      row.appendChild(el("div", "val", ioc.value));
+      row.appendChild(el("div", "layers", "layers: " + (ioc.layers || []).join(", ")));
+      iocList.appendChild(row);
+    });
+  }
+
+  function render(data) {
+    state.data = data;
+    state.iocFilter = "all";
+    buildStats(data);
+    buildTree(data);
+    buildPowershell(data);
+    buildEntropy(data);
+    buildIocs(data);
+    results.classList.add("show");
+  }
+
+  async function runDecode(text) {
+    const value = text !== undefined ? text : input.value;
+    if (!value.trim()) {
+      setError("Paste a string first.");
+      input.focus();
+      return;
+    }
+    setError("");
+    setLoading(true, "Decoding locally…");
+    try {
+      const response = await fetch("/api/decode", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          input: value,
+          depth: Number(depth.value),
+          powershell: psToggle.checked
+        })
+      });
+      if (!response.ok) {
+        let detail = "Request failed (" + response.status + ")";
+        try {
+          const payload = await response.json();
+          if (payload && payload.detail) {
+            detail = typeof payload.detail === "string" ? payload.detail : JSON.stringify(payload.detail);
+          }
+        } catch (err) {}
+        throw new Error(detail);
+      }
+      const data = await response.json();
+      render(data);
+      setLoading(false, "Decoded " + data.entropy_summary.transform_steps + " layer(s) · " + data.iocs.length + " IOC(s) · no network used");
+      if (window.innerWidth < 981) results.scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch (err) {
+      setLoading(false, "Ready.");
+      setError(err && err.message ? err.message : "Decode failed.");
+    }
+  }
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    runDecode();
+  });
+
+  depth.addEventListener("input", () => { depthValue.textContent = depth.value; });
+
+  $("clear-btn").addEventListener("click", () => {
+    input.value = "";
+    input.focus();
+    setError("");
+    results.classList.remove("show");
+    state.data = null;
+    statusText.textContent = "Ready. Nothing leaves this machine.";
+  });
+
+  $("examples").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-example]");
+    if (!button) return;
+    const example = EXAMPLES[button.dataset.example];
+    if (!example) {
+      showToast("Example unavailable");
+      return;
+    }
+    input.value = example;
+    runDecode(example);
+  });
+
+  input.addEventListener("keydown", (event) => {
+    if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+      event.preventDefault();
+      runDecode();
+    }
+  });
+
+  $("copy-json").addEventListener("click", () => {
+    if (!state.data) return;
+    copyText(JSON.stringify(state.data, null, 2), "JSON copied");
+  });
+
+  $("download-md").addEventListener("click", async () => {
+    if (!state.data || state.markdownPending) return;
+    state.markdownPending = true;
+    const button = $("download-md");
+    button.disabled = true;
+    button.textContent = "preparing…";
+    try {
+      const response = await fetch("/api/markdown", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          input: input.value,
+          depth: Number(depth.value),
+          powershell: psToggle.checked
+        })
+      });
+      if (!response.ok) throw new Error("Markdown request failed");
+      const payload = await response.json();
+      const blob = new Blob([payload.markdown], { type: "text/markdown;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = "decodedesk-report.md";
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+      showToast("Markdown report downloaded");
+    } catch (err) {
+      showToast("Could not build Markdown report");
+    } finally {
+      state.markdownPending = false;
+      button.disabled = false;
+      button.textContent = "Download Markdown";
+    }
+  });
+})();
+</script>
+</body>
+</html>
