@@ -12,6 +12,65 @@ DecodeDesk never executes the content it analyzes. It performs deterministic str
 
 [Read the full build write-up](docs/how-i-built-decodedesk.md)
 
+## Quick Start
+
+Choose one option. Both run entirely on your machine.
+
+### Option 1: Docker (no Python setup)
+
+Requires Docker Desktop or Docker Engine.
+
+```bash
+git clone https://github.com/gouthamx67/decodedesk.git
+cd decodedesk
+docker build -t decodedesk .
+docker run --rm -p 8000:8000 decodedesk
+```
+
+Open **http://127.0.0.1:8000**. Press `Ctrl+C` to stop.
+
+Run a CLI decode instead:
+
+```bash
+docker run --rm decodedesk decode "SGVsbG8sIHdvcmxkIQ=="
+```
+
+### Option 2: Python
+
+Requires Python 3.11 or newer. If `python3.11` is not available, use your 3.11+ interpreter (`python3`, `python3.12`, or `python`).
+
+macOS / Linux:
+
+```bash
+git clone https://github.com/gouthamx67/decodedesk.git
+cd decodedesk
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e .
+decodedesk serve
+```
+
+Windows PowerShell:
+
+```powershell
+git clone https://github.com/gouthamx67/decodedesk.git
+cd decodedesk
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -e .
+decodedesk serve
+```
+
+If PowerShell blocks activation, run `Set-ExecutionPolicy -Scope Process Bypass` first.
+
+Open **http://127.0.0.1:8000**. Press `Ctrl+C` to stop.
+
+Try the CLI in the same terminal:
+
+```bash
+decodedesk decode "SGVsbG8sIHdvcmxkIQ=="
+```
+
 ## Highlights
 
 - Recursive decoding with bounded branching, cycle detection, entropy-collapse detection, and a global node cap.
@@ -21,7 +80,7 @@ DecodeDesk never executes the content it analyzes. It performs deterministic str
 - Entropy summary for the input and the strongest decode path.
 - XOR single-byte brute force that ranks the top five candidates and never silently chooses a winner.
 - Offline FastAPI UI and API with no CDN dependencies, no external calls, and no execution path.
-- Deterministic fixtures and exact JSON golden tests on Python 3.11.
+- Deterministic fixtures and exact JSON golden tests on Python 3.11 through 3.13.
 
 ## Safety Model
 
@@ -35,30 +94,26 @@ DecodeDesk never executes the content it analyzes. It performs deterministic str
 - Recursion depth defaults to 4 and is limited to 10.
 - All analysis is static and deterministic.
 
-## Installation
+## Development Setup
 
-Requires Python 3.11 or newer.
+For editable development and the full test suite:
 
 ```bash
 python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e ".[dev]"
+python -m pytest
 ```
 
-For the runtime only:
+For the runtime package only:
 
 ```bash
 python -m pip install .
 ```
 
-## Docker
+## Deployment
 
-```bash
-docker build -t decodedesk .
-docker run --rm -p 8000:8000 decodedesk
-```
-
-The container listens on `8000` by default, honors `PORT`, runs as a non-root user, and exposes `/api/health` for platform health checks.
+The included container listens on `8000` by default, honors `PORT`, runs as a non-root user, and exposes `/api/health` for platform health checks.
 
 A Render blueprint is included for one-click deployment:
 
